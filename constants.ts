@@ -3,7 +3,7 @@ import { CourseLevel, StatItem } from './types';
 // Placeholder images - in a real scenario, these would be the specific assets provided
 export const IMAGES = {
   hero: "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=2070&auto=format&fit=crop", // Wind turbine landscape
-  technician: "https://images.unsplash.com/photo-1498084393753-b411b2d26b34?q=80&w=1932&auto=format&fit=crop", // Technician working
+  technician: "https://i.imgur.com/Q8T1aCK.png", // Technician working
   blades: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop", // Close up or field
   repair: "https://images.unsplash.com/photo-1548337138-e87d889cc369?q=80&w=2000&auto=format&fit=crop", // Industrial detail
   team: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" // Team meeting
@@ -22,7 +22,7 @@ export const COURSE_LEVELS: CourseLevel[] = [
     subtitle: "Start Your Journey",
     duration: "4 Weeks",
     description: "Learn blade anatomy, safety, and basic repair concepts. The essential starting point for all technicians.",
-    image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=2070&auto=format&fit=crop",
+    image: "https://i.imgur.com/a3zzNXB.png",
     syllabus: [
       "Introduction to the wind industry",
       "Turbine and blade anatomy",
@@ -45,7 +45,7 @@ export const COURSE_LEVELS: CourseLevel[] = [
     subtitle: "Master the Fundamentals",
     duration: "6 Weeks",
     description: "Hands-on scarfing, layups, vacuum bagging, and LEP application. Building the technician's core toolkit.",
-    image: "https://images.unsplash.com/photo-1581092921461-eab62e97a782?q=80&w=2070&auto=format&fit=crop",
+    image: "https://i.imgur.com/px0WkTK.png",
     syllabus: [
       "Composite theory and fiber orientation",
       "Resin systems and curing requirements",
@@ -69,7 +69,7 @@ export const COURSE_LEVELS: CourseLevel[] = [
     subtitle: "Complex Problem Solving",
     duration: "10 Weeks",
     description: "Structural repairs, LPS, trailing edge work, and NDT. For those ready to handle serious damage.",
-    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1932&auto=format&fit=crop",
+    image: "https://i.imgur.com/dXtHFcw.png",
     syllabus: [
       "Structural repairs (core, web, deep shell damage)",
       "Lightning Protection System (LPS) diagnostics",
@@ -91,7 +91,7 @@ export const COURSE_LEVELS: CourseLevel[] = [
     subtitle: "Real World Execution",
     duration: "12 Weeks",
     description: "Perform real-world repair cycles on elevated access systems. Mastering the environment.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop",
+    image: "https://i.imgur.com/gKPMoqW.png",
     syllabus: [
       "Platform / rope-access operations",
       "Environmental controls & field variables",
@@ -113,7 +113,7 @@ export const COURSE_LEVELS: CourseLevel[] = [
     subtitle: "Expert & Instructor",
     duration: "18 Weeks",
     description: "Procedure writing, advanced diagnostics, and instructor-level skills. The pinnacle of the profession.",
-    image: "https://images.unsplash.com/photo-1507537297725-24a1c43c8b33?q=80&w=2070&auto=format&fit=crop",
+    image: "https://i.imgur.com/HP58Yh0.png",
     syllabus: [
       "Repair design and engineering interpretation",
       "Advanced diagnostics & moisture mapping",

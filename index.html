@@ -1,11 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
+<html lang="en" class="scroll-smooth">
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Global Blade Academy - GBA</title>
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuration -->
     <script>
       tailwind.config = {
         theme: {
@@ -26,8 +35,10 @@
         }
       }
     </script>
+
+    <!-- Custom CSS -->
     <style>
-      /* Custom scrollbar for a polished feel */
+      /* Custom scrollbar */
       ::-webkit-scrollbar {
         width: 8px;
       }
@@ -41,19 +52,811 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #94a3b8; 
       }
+
+      /* Transitions for accordions */
+      .accordion-content {
+        transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+      }
+      .accordion-content.active {
+        opacity: 1;
+      }
+      
+      .rotate-icon {
+        transition: transform 0.3s ease;
+      }
+      .rotate-icon.active {
+        transform: rotate(180deg);
+      }
     </style>
-  <script type="importmap">
+<script type="importmap">
 {
   "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
     "react": "https://esm.sh/react@^19.2.3",
     "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
     "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
   }
 }
 </script>
 </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<body class="font-sans antialiased bg-white text-slate-900">
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-6 bg-transparent">
+      <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <!-- Logo -->
+          <div class="h-10 w-10 bg-brand-accent rounded-sm flex items-center justify-center font-display font-bold text-xl text-brand-dark">
+            GBA
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-white">
+            GLOBAL BLADE ACADEMY
+          </span>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#program" class="text-white hover:text-brand-accent transition-colors text-sm font-medium uppercase tracking-wider">The Program</a>
+          <a href="#about" class="text-white hover:text-brand-accent transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+          <a href="#contact" class="text-white hover:text-brand-accent transition-colors text-sm font-medium uppercase tracking-wider">Contact</a>
+          <button class="inline-flex items-center justify-center px-6 py-2 text-sm font-semibold tracking-wide transition-all duration-300 transform hover:-translate-y-1 bg-brand-accent text-brand-dark hover:bg-yellow-400 shadow-lg shadow-yellow-500/20">
+            Enroll Now
+          </button>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-white">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-brand-dark border-t border-slate-800 p-6 md:hidden flex flex-col gap-4 shadow-2xl">
+          <a href="#program" class="text-white text-lg font-medium mobile-link">The Program</a>
+          <a href="#about" class="text-white text-lg font-medium mobile-link">About</a>
+          <a href="#contact" class="text-white text-lg font-medium mobile-link">Contact</a>
+          <div class="flex flex-col gap-4 mt-4 pt-4 border-t border-slate-800">
+             <div class="flex items-center gap-2 text-slate-400">
+                <i data-lucide="phone" class="w-4 h-4"></i> <span>+1 (555) 123-4567</span>
+             </div>
+             <div class="flex items-center gap-2 text-slate-400">
+                <i data-lucide="mail" class="w-4 h-4"></i> <span>enroll@globalbladeacademy.com</span>
+             </div>
+          </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-screen min-h-[700px] w-full flex items-center overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=2070&auto=format&fit=crop" 
+          alt="Wind Farm" 
+          class="w-full h-full object-cover"
+        />
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/40 to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 w-full pt-20">
+        <div class="max-w-3xl">
+          <h1 class="font-display font-bold text-5xl md:text-7xl lg:text-8xl text-white leading-tight mb-6">
+            Empowering Technicians <br />
+            with <span class="text-brand-accent">World-Class</span> <br />
+            Blade Repair
+          </h1>
+          
+          <p class="text-slate-200 text-lg md:text-xl max-w-xl mb-10 leading-relaxed font-light">
+            Unlock your potential with a comprehensive 5-level training program tailored for the modern wind industry. From foundations to master instructor.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button class="inline-flex items-center justify-center px-8 py-3 text-sm font-semibold tracking-wide transition-all duration-300 transform hover:-translate-y-1 bg-brand-accent text-brand-dark hover:bg-yellow-400 shadow-lg shadow-yellow-500/20">
+              View Syllabus
+            </button>
+            <button class="inline-flex items-center justify-center px-8 py-3 text-sm font-semibold tracking-wide transition-all duration-300 transform hover:-translate-y-1 border-2 border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-brand-dark border-white text-white hover:bg-white hover:text-brand-dark">
+              Talk to an Advisor
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+        <i data-lucide="arrow-down" class="w-8 h-8"></i>
+      </div>
+    </section>
+
+    <!-- STATS / ABOUT SECTION -->
+    <section class="py-24 bg-brand-light relative" id="about">
+      <div class="max-w-7xl mx-auto px-6">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          
+          <!-- Left Column: Intro -->
+          <div>
+            <div class="relative mb-12">
+               <h3 class="text-sm font-bold tracking-widest text-brand-primary uppercase mb-3">
+                 The GBA Standard
+               </h3>
+               <h2 class="font-display text-4xl md:text-5xl font-bold text-brand-dark mb-6">
+                 We build Master Technicians through real-world experience.
+               </h2>
+               
+               <!-- Steps List -->
+               <div class="space-y-8 mt-12">
+                  <div class="flex gap-6 group">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-accent flex items-center justify-center font-bold text-brand-dark text-lg group-hover:scale-110 transition-transform">1</div>
+                    <div>
+                      <h4 class="font-display font-bold text-xl text-brand-dark mb-2">OEM-Aligned Methods</h4>
+                      <p class="text-slate-600 leading-relaxed">Training designed by experienced professionals using industry-standard safety, quality, and documentation practices.</p>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-6 group">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-accent flex items-center justify-center font-bold text-brand-dark text-lg group-hover:scale-110 transition-transform">2</div>
+                    <div>
+                      <h4 class="font-display font-bold text-xl text-brand-dark mb-2">Progressive Pipeline</h4>
+                      <p class="text-slate-600 leading-relaxed">A clear career path from Entry-Level Foundations to Master Tech capable of leading repairs and teaching others.</p>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-6 group">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-accent flex items-center justify-center font-bold text-brand-dark text-lg group-hover:scale-110 transition-transform">3</div>
+                    <div>
+                      <h4 class="font-display font-bold text-xl text-brand-dark mb-2">100% Hands-On</h4>
+                      <p class="text-slate-600 leading-relaxed">We don't just teach theory. You will identify, grind, sand, mix, apply, and repair from Day One.</p>
+                    </div>
+                  </div>
+               </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Image -->
+          <div class="relative h-full min-h-[500px]">
+            <img 
+              src="https://i.imgur.com/Q8T1aCK.png" 
+              alt="Technician repairing blade" 
+              class="absolute inset-0 w-full h-full object-cover rounded-sm shadow-2xl"
+            />
+            <!-- Stats Overlay -->
+            <div class="absolute -bottom-10 -left-6 bg-white p-8 shadow-xl max-w-sm hidden md:block border-l-4 border-brand-accent">
+               <div class="flex justify-between items-end gap-8">
+                  <div>
+                    <span class="block text-sm text-slate-500 font-semibold uppercase tracking-wider mb-1">Success Rate</span>
+                    <span class="font-display text-5xl font-bold text-brand-dark">98%</span>
+                  </div>
+                  <div>
+                    <span class="block text-sm text-slate-500 font-semibold uppercase tracking-wider mb-1">Job Placement</span>
+                    <span class="font-display text-5xl font-bold text-brand-dark">High</span>
+                  </div>
+               </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-24 pt-12 border-t border-slate-200">
+            <div class="text-center md:text-left">
+              <span class="block text-sm font-bold text-slate-400 uppercase mb-2">Established 2024</span>
+              <div class="font-display text-6xl font-bold text-brand-dark mb-2">5</div>
+              <div class="text-xl font-bold text-brand-dark">Certification Levels</div>
+              <div class="text-slate-500 mt-1">From novice to master instructor</div>
+            </div>
+            <div class="text-center md:text-left">
+              <span class="block text-sm font-bold text-slate-400 uppercase mb-2">Established 2024</span>
+              <div class="font-display text-6xl font-bold text-brand-dark mb-2">100%</div>
+              <div class="text-xl font-bold text-brand-dark">Hands-On Focus</div>
+              <div class="text-slate-500 mt-1">Real-world repair scenarios</div>
+            </div>
+            <div class="text-center md:text-left">
+              <span class="block text-sm font-bold text-slate-400 uppercase mb-2">Established 2024</span>
+              <div class="font-display text-6xl font-bold text-brand-dark mb-2">50+</div>
+              <div class="text-xl font-bold text-brand-dark">Weeks of Training</div>
+              <div class="text-slate-500 mt-1">Comprehensive cumulative curriculum</div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE SECTION -->
+    <section class="py-24 bg-white" id="program">
+      <div class="max-w-7xl mx-auto px-6">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="text-brand-accent font-bold tracking-widest uppercase mb-3">The Roadmap</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-brand-dark mb-6">
+            5 Levels to Mastery
+          </h2>
+          <p class="text-slate-600 text-lg">
+            Our progressive curriculum ensures you master every aspect of blade repair before moving to the next challenge.
+          </p>
+        </div>
+
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- LEVEL 1 CARD -->
+          <div class="bg-white group hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col h-full course-card">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://i.imgur.com/a3zzNXB.png" alt="Level 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute top-4 left-4 bg-brand-accent text-brand-dark px-3 py-1 font-bold text-sm tracking-widest uppercase">4 Weeks</div>
+            </div>
+            <div class="p-8 flex flex-col flex-grow">
+              <h3 class="font-display text-2xl font-bold text-brand-dark mb-2">Level 1: Foundations & Field Readiness</h3>
+              <p class="text-brand-primary font-medium mb-4 italic">Start Your Journey</p>
+              <p class="text-slate-600 mb-6 leading-relaxed">Learn blade anatomy, safety, and basic repair concepts. The essential starting point for all technicians.</p>
+              
+              <div class="mt-auto">
+                <button class="w-full flex items-center justify-between py-3 border-t border-slate-100 text-brand-primary font-semibold hover:text-brand-accent transition-colors syllabus-toggle" data-target="syllabus-1">
+                  <span class="text-sm uppercase tracking-wider">View Full Syllabus</span>
+                  <i data-lucide="chevron-down" class="w-5 h-5 rotate-icon"></i>
+                </button>
+                <div id="syllabus-1" class="accordion-content">
+                  <div class="pt-4 pb-2 space-y-6">
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Key Modules</h4>
+                      </div>
+                      <ul class="list-disc list-outside ml-5 space-y-1 text-sm text-slate-600">
+                        <li>Introduction to the wind industry</li>
+                        <li>Turbine and blade anatomy</li>
+                        <li>Composite basics and blade materials</li>
+                        <li>Damage types and classification</li>
+                        <li>Safety fundamentals (PPE, GWO concepts, rescue basics)</li>
+                        <li>Tools and equipment orientation</li>
+                        <li>Basic repair workflow overview</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="hammer" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Hands-On Labs</h4>
+                      </div>
+                      <div class="space-y-3">
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Tool Familiarization Lab</p><p class="text-xs text-slate-500 mt-1">Identify, assemble, and safely operate grinders, sanders, and resin equipment.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Material Handling Practice</p><p class="text-xs text-slate-500 mt-1">Measure, mix, and apply resin correctly.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Basic Sanding & Surface Prep</p><p class="text-xs text-slate-500 mt-1">Perform sanding patterns on practice panels.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Damage Identification</p><p class="text-xs text-slate-500 mt-1">Students evaluate sample panels with mock damage.</p></div>
+                      </div>
+                    </div>
+                    <div class="pt-4">
+                        <button class="inline-flex items-center justify-center px-8 py-2 text-sm font-semibold tracking-wide transition-all duration-300 w-full bg-brand-dark text-white hover:bg-slate-800 shadow-lg">Request Syllabus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL 2 CARD -->
+          <div class="bg-white group hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col h-full course-card">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://i.imgur.com/px0WkTK.png" alt="Level 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute top-4 left-4 bg-brand-accent text-brand-dark px-3 py-1 font-bold text-sm tracking-widest uppercase">6 Weeks</div>
+            </div>
+            <div class="p-8 flex flex-col flex-grow">
+              <h3 class="font-display text-2xl font-bold text-brand-dark mb-2">Level 2: Core Repair Skills</h3>
+              <p class="text-brand-primary font-medium mb-4 italic">Master the Fundamentals</p>
+              <p class="text-slate-600 mb-6 leading-relaxed">Hands-on scarfing, layups, vacuum bagging, and LEP application. Building the technician's core toolkit.</p>
+              
+              <div class="mt-auto">
+                <button class="w-full flex items-center justify-between py-3 border-t border-slate-100 text-brand-primary font-semibold hover:text-brand-accent transition-colors syllabus-toggle" data-target="syllabus-2">
+                  <span class="text-sm uppercase tracking-wider">View Full Syllabus</span>
+                  <i data-lucide="chevron-down" class="w-5 h-5 rotate-icon"></i>
+                </button>
+                <div id="syllabus-2" class="accordion-content">
+                  <div class="pt-4 pb-2 space-y-6">
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Key Modules</h4>
+                      </div>
+                      <ul class="list-disc list-outside ml-5 space-y-1 text-sm text-slate-600">
+                        <li>Composite theory and fiber orientation</li>
+                        <li>Resin systems and curing requirements</li>
+                        <li>Scarfing principles & geometry</li>
+                        <li>Standard layup techniques</li>
+                        <li>Vacuum bagging fundamentals</li>
+                        <li>LEP prep & application</li>
+                        <li>Gelcoat and finishing</li>
+                        <li>OEM spec fundamentals</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="hammer" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Hands-On Labs</h4>
+                      </div>
+                      <div class="space-y-3">
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Scarf Ratio Lab</p><p class="text-xs text-slate-500 mt-1">Students cut and measure proper scarf geometry.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Layup Simulation</p><p class="text-xs text-slate-500 mt-1">Multi-layer composite layups on curved panels.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Vacuum Bag Setup</p><p class="text-xs text-slate-500 mt-1">Install full vacuum system and test seal integrity.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">LEP Application</p><p class="text-xs text-slate-500 mt-1">Apply leading-edge protection on mock blade sections.</p></div>
+                      </div>
+                    </div>
+                    <div class="pt-4">
+                        <button class="inline-flex items-center justify-center px-8 py-2 text-sm font-semibold tracking-wide transition-all duration-300 w-full bg-brand-dark text-white hover:bg-slate-800 shadow-lg">Request Syllabus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL 3 CARD -->
+          <div class="bg-white group hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col h-full course-card">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://i.imgur.com/dXtHFcw.png" alt="Level 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute top-4 left-4 bg-brand-accent text-brand-dark px-3 py-1 font-bold text-sm tracking-widest uppercase">10 Weeks</div>
+            </div>
+            <div class="p-8 flex flex-col flex-grow">
+              <h3 class="font-display text-2xl font-bold text-brand-dark mb-2">Level 3: Advanced Repairs</h3>
+              <p class="text-brand-primary font-medium mb-4 italic">Complex Problem Solving</p>
+              <p class="text-slate-600 mb-6 leading-relaxed">Structural repairs, LPS, trailing edge work, and NDT. For those ready to handle serious damage.</p>
+              
+              <div class="mt-auto">
+                <button class="w-full flex items-center justify-between py-3 border-t border-slate-100 text-brand-primary font-semibold hover:text-brand-accent transition-colors syllabus-toggle" data-target="syllabus-3">
+                  <span class="text-sm uppercase tracking-wider">View Full Syllabus</span>
+                  <i data-lucide="chevron-down" class="w-5 h-5 rotate-icon"></i>
+                </button>
+                <div id="syllabus-3" class="accordion-content">
+                  <div class="pt-4 pb-2 space-y-6">
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Key Modules</h4>
+                      </div>
+                      <ul class="list-disc list-outside ml-5 space-y-1 text-sm text-slate-600">
+                        <li>Structural repairs (core, web, deep shell damage)</li>
+                        <li>Lightning Protection System (LPS) diagnostics</li>
+                        <li>NDT basics (tap test, UT concepts, thermal)</li>
+                        <li>Advanced vacuum bagging & temp control</li>
+                        <li>Trailing edge repairs</li>
+                        <li>QC processes and documentation</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="hammer" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Hands-On Labs</h4>
+                      </div>
+                      <div class="space-y-3">
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Structural Core Repair Build</p><p class="text-xs text-slate-500 mt-1">Remove damaged core and rebuild using OEM steps.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Trailing Edge Rebond</p><p class="text-xs text-slate-500 mt-1">Clamp, bond, and finish TE joints.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">LPS Continuity Testing</p><p class="text-xs text-slate-500 mt-1">Measure resistance and diagnose mock LPS failures.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">NDT Lab</p><p class="text-xs text-slate-500 mt-1">Students detect defects using tap-testing and infrared demonstrations.</p></div>
+                      </div>
+                    </div>
+                    <div class="pt-4">
+                        <button class="inline-flex items-center justify-center px-8 py-2 text-sm font-semibold tracking-wide transition-all duration-300 w-full bg-brand-dark text-white hover:bg-slate-800 shadow-lg">Request Syllabus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL 4 CARD -->
+          <div class="bg-white group hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col h-full course-card">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://i.imgur.com/gKPMoqW.png" alt="Level 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute top-4 left-4 bg-brand-accent text-brand-dark px-3 py-1 font-bold text-sm tracking-widest uppercase">12 Weeks</div>
+            </div>
+            <div class="p-8 flex flex-col flex-grow">
+              <h3 class="font-display text-2xl font-bold text-brand-dark mb-2">Level 4: In-Field Operations</h3>
+              <p class="text-brand-primary font-medium mb-4 italic">Real World Execution</p>
+              <p class="text-slate-600 mb-6 leading-relaxed">Perform real-world repair cycles on elevated access systems. Mastering the environment.</p>
+              
+              <div class="mt-auto">
+                <button class="w-full flex items-center justify-between py-3 border-t border-slate-100 text-brand-primary font-semibold hover:text-brand-accent transition-colors syllabus-toggle" data-target="syllabus-4">
+                  <span class="text-sm uppercase tracking-wider">View Full Syllabus</span>
+                  <i data-lucide="chevron-down" class="w-5 h-5 rotate-icon"></i>
+                </button>
+                <div id="syllabus-4" class="accordion-content">
+                  <div class="pt-4 pb-2 space-y-6">
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Key Modules</h4>
+                      </div>
+                      <ul class="list-disc list-outside ml-5 space-y-1 text-sm text-slate-600">
+                        <li>Platform / rope-access operations</li>
+                        <li>Environmental controls & field variables</li>
+                        <li>Nonstandard repair adaptation</li>
+                        <li>Job planning and time management</li>
+                        <li>Site leadership & communication</li>
+                        <li>Advanced QC & reporting</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="hammer" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Hands-On Labs</h4>
+                      </div>
+                      <div class="space-y-3">
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">High-Access Simulation</p><p class="text-xs text-slate-500 mt-1">Perform repairs on elevated platforms or training towers.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Environmental Constraint Drill</p><p class="text-xs text-slate-500 mt-1">Students execute repairs with controlled variables (wind, temperature challenges).</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Full Repair Cycle</p><p class="text-xs text-slate-500 mt-1">Inspect → plan → repair → finish → document.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Team Lead Scenario</p><p class="text-xs text-slate-500 mt-1">Student leads a small crew through a mock incident.</p></div>
+                      </div>
+                    </div>
+                    <div class="pt-4">
+                        <button class="inline-flex items-center justify-center px-8 py-2 text-sm font-semibold tracking-wide transition-all duration-300 w-full bg-brand-dark text-white hover:bg-slate-800 shadow-lg">Request Syllabus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL 5 CARD -->
+          <div class="bg-white group hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col h-full course-card">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://i.imgur.com/HP58Yh0.png" alt="Level 5" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute top-4 left-4 bg-brand-accent text-brand-dark px-3 py-1 font-bold text-sm tracking-widest uppercase">18 Weeks</div>
+            </div>
+            <div class="p-8 flex flex-col flex-grow">
+              <h3 class="font-display text-2xl font-bold text-brand-dark mb-2">Level 5: Master Technician</h3>
+              <p class="text-brand-primary font-medium mb-4 italic">Expert & Instructor</p>
+              <p class="text-slate-600 mb-6 leading-relaxed">Procedure writing, advanced diagnostics, and instructor-level skills. The pinnacle of the profession.</p>
+              
+              <div class="mt-auto">
+                <button class="w-full flex items-center justify-between py-3 border-t border-slate-100 text-brand-primary font-semibold hover:text-brand-accent transition-colors syllabus-toggle" data-target="syllabus-5">
+                  <span class="text-sm uppercase tracking-wider">View Full Syllabus</span>
+                  <i data-lucide="chevron-down" class="w-5 h-5 rotate-icon"></i>
+                </button>
+                <div id="syllabus-5" class="accordion-content">
+                  <div class="pt-4 pb-2 space-y-6">
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Key Modules</h4>
+                      </div>
+                      <ul class="list-disc list-outside ml-5 space-y-1 text-sm text-slate-600">
+                        <li>Repair design and engineering interpretation</li>
+                        <li>Advanced diagnostics & moisture mapping</li>
+                        <li>Writing/validating repair procedures</li>
+                        <li>Instructor certification modules</li>
+                        <li>Complex structural rebuilds</li>
+                        <li>Leadership, training delivery, and team management</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-3 text-brand-accent">
+                        <i data-lucide="hammer" class="w-4 h-4"></i>
+                        <h4 class="font-bold text-sm uppercase tracking-wide text-brand-dark">Hands-On Labs</h4>
+                      </div>
+                      <div class="space-y-3">
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Repair Procedure Drafting</p><p class="text-xs text-slate-500 mt-1">Students write a full OEM-style repair procedure.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Moisture Intrusion Mapping</p><p class="text-xs text-slate-500 mt-1">Operate moisture meters and identify hidden defects.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Capstone Repair Project</p><p class="text-xs text-slate-500 mt-1">Complete a full structural repair from diagnosis to sign-off.</p></div>
+                         <div class="bg-slate-50 p-3 rounded border border-slate-100"><p class="text-sm font-bold text-brand-dark">Teach-Back Module</p><p class="text-xs text-slate-500 mt-1">Students deliver a 30-minute instructional session to peers.</p></div>
+                      </div>
+                    </div>
+                    <div class="pt-4">
+                        <button class="inline-flex items-center justify-center px-8 py-2 text-sm font-semibold tracking-wide transition-all duration-300 w-full bg-brand-dark text-white hover:bg-slate-800 shadow-lg">Request Syllabus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ENTERPRISE CARD -->
+          <div class="bg-brand-dark flex flex-col items-center justify-center p-8 text-center h-full min-h-[400px]">
+            <h3 class="font-display text-3xl font-bold text-white mb-4">
+              Custom Enterprise Solutions?
+            </h3>
+            <p class="text-slate-400 mb-8 max-w-xs">
+              We offer tailored training pipelines for service companies and operators.
+            </p>
+            <button class="text-brand-accent border-b-2 border-brand-accent pb-1 font-bold hover:text-white hover:border-white transition-colors">
+              Contact for Enterprise
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="relative overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop" alt="Field operations" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-brand-dark/80"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 py-32">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            
+            <div>
+               <h2 class="font-display text-4xl md:text-6xl font-bold text-white mb-8 leading-tight">
+                 Start your journey to becoming a <span class="text-brand-accent">certified expert</span> today.
+               </h2>
+               <button class="inline-flex items-center justify-center px-8 py-3 text-sm font-semibold tracking-wide transition-all duration-300 transform hover:-translate-y-1 bg-brand-accent text-brand-dark hover:bg-yellow-400 shadow-lg shadow-yellow-500/20">
+                 Download Full Brochure
+               </button>
+            </div>
+
+            <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 md:p-12 rounded-sm">
+               <h3 class="text-white font-display text-2xl font-bold mb-6">Who This Is For</h3>
+               <ul class="space-y-6">
+                  <li class="flex items-start gap-4">
+                     <span class="w-2 h-2 mt-2 bg-brand-accent rounded-full flex-shrink-0"></span>
+                     <div>
+                        <strong class="block text-white text-lg">New Technicians</strong>
+                        <p class="text-slate-400 text-sm">Entering the wind industry looking for a solid foundation.</p>
+                     </div>
+                  </li>
+                  <li class="flex items-start gap-4">
+                     <span class="w-2 h-2 mt-2 bg-brand-accent rounded-full flex-shrink-0"></span>
+                     <div>
+                        <strong class="block text-white text-lg">Existing Techs</strong>
+                        <p class="text-slate-400 text-sm">Ready to upskill, specialize, and increase earning potential.</p>
+                     </div>
+                  </li>
+                  <li class="flex items-start gap-4">
+                     <span class="w-2 h-2 mt-2 bg-brand-accent rounded-full flex-shrink-0"></span>
+                     <div>
+                        <strong class="block text-white text-lg">Service Companies</strong>
+                        <p class="text-slate-400 text-sm">Wanting a standardized training pipeline for consistent quality.</p>
+                     </div>
+                  </li>
+               </ul>
+            </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-24 bg-brand-light">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <p class="text-xs font-bold tracking-widest text-slate-500 uppercase mb-2">Support</p>
+          <h2 class="font-display text-4xl font-bold text-brand-dark">Questions about our training?</h2>
+        </div>
+
+        <!-- FAQ Items -->
+        <div class="space-y-0">
+            <!-- Item 1 -->
+            <div class="border-b border-slate-200">
+                <button class="w-full py-6 flex items-center justify-between text-left hover:text-brand-primary transition-colors faq-toggle" data-target="faq-1">
+                    <span class="text-lg md:text-xl font-medium text-brand-dark">Do I need prior experience for Level 1?</span>
+                    <span class="ml-4 flex-shrink-0 text-brand-primary">
+                        <i data-lucide="plus" class="w-5 h-5 icon-plus"></i>
+                        <i data-lucide="minus" class="w-5 h-5 icon-minus hidden"></i>
+                    </span>
+                </button>
+                <div id="faq-1" class="accordion-content">
+                    <p class="text-slate-600 leading-relaxed max-w-3xl pb-6">
+                        No prior experience is required for Level 1. It is designed to take you from zero knowledge to field readiness.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="border-b border-slate-200">
+                <button class="w-full py-6 flex items-center justify-between text-left hover:text-brand-primary transition-colors faq-toggle" data-target="faq-2">
+                    <span class="text-lg md:text-xl font-medium text-brand-dark">Are these certifications GWO recognized?</span>
+                    <span class="ml-4 flex-shrink-0 text-brand-primary">
+                        <i data-lucide="plus" class="w-5 h-5 icon-plus"></i>
+                        <i data-lucide="minus" class="w-5 h-5 icon-minus hidden"></i>
+                    </span>
+                </button>
+                <div id="faq-2" class="accordion-content">
+                    <p class="text-slate-600 leading-relaxed max-w-3xl pb-6">
+                        Our safety fundamentals align with GWO concepts. We prepare you for global standards in safety and technical execution.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="border-b border-slate-200">
+                <button class="w-full py-6 flex items-center justify-between text-left hover:text-brand-primary transition-colors faq-toggle" data-target="faq-3">
+                    <span class="text-lg md:text-xl font-medium text-brand-dark">How long does the entire Master Track take?</span>
+                    <span class="ml-4 flex-shrink-0 text-brand-primary">
+                        <i data-lucide="plus" class="w-5 h-5 icon-plus"></i>
+                        <i data-lucide="minus" class="w-5 h-5 icon-minus hidden"></i>
+                    </span>
+                </button>
+                <div id="faq-3" class="accordion-content">
+                    <p class="text-slate-600 leading-relaxed max-w-3xl pb-6">
+                        The cumulative training time is approximately 50 weeks if taken consecutively, though most technicians progress through levels over several years of field work.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="border-b border-slate-200">
+                <button class="w-full py-6 flex items-center justify-between text-left hover:text-brand-primary transition-colors faq-toggle" data-target="faq-4">
+                    <span class="text-lg md:text-xl font-medium text-brand-dark">Can companies book private training sessions?</span>
+                    <span class="ml-4 flex-shrink-0 text-brand-primary">
+                        <i data-lucide="plus" class="w-5 h-5 icon-plus"></i>
+                        <i data-lucide="minus" class="w-5 h-5 icon-minus hidden"></i>
+                    </span>
+                </button>
+                <div id="faq-4" class="accordion-content">
+                    <p class="text-slate-600 leading-relaxed max-w-3xl pb-6">
+                        Yes. We offer dedicated training blocks for service companies looking to train entire crews. Contact us for enterprise pricing.
+                    </p>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10" id="contact">
+      <div class="max-w-7xl mx-auto px-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+          
+          <!-- Brand -->
+          <div class="space-y-6">
+            <div class="h-10 w-10 bg-brand-accent rounded-sm flex items-center justify-center font-display font-bold text-xl text-brand-dark">
+              GBA
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Global Blade Academy is a pioneering training institute dedicated to producing the world's safest, most skilled wind turbine blade technicians.
+            </p>
+          </div>
+
+          <!-- Links -->
+          <div>
+            <h4 class="font-display font-bold text-lg mb-6">Program</h4>
+            <ul class="space-y-4 text-sm text-slate-400">
+              <li><a href="#" class="hover:text-brand-accent transition-colors">Foundation Level</a></li>
+              <li><a href="#" class="hover:text-brand-accent transition-colors">Core Skills</a></li>
+              <li><a href="#" class="hover:text-brand-accent transition-colors">Advanced Repairs</a></li>
+              <li><a href="#" class="hover:text-brand-accent transition-colors">Master Tech Track</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h4 class="font-display font-bold text-lg mb-6">Contact</h4>
+            <ul class="space-y-4 text-sm text-slate-400">
+              <li>info@globalbladeacademy.com</li>
+              <li>+1 (555) WIND-FIX</li>
+              <li>
+                123 Industrial Parkway<br />
+                Windy City, TX 75001
+              </li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div>
+             <h4 class="font-display font-bold text-lg mb-6">Stay Updated</h4>
+             <p className="text-slate-400 text-sm mb-4">Get the latest course schedules and industry news.</p>
+             <div class="flex">
+               <input 
+                  type="email" 
+                  placeholder="Enter your email" 
+                  class="bg-slate-800 border-none px-4 py-2 text-sm w-full focus:ring-1 focus:ring-brand-accent outline-none text-white"
+               />
+               <button class="bg-brand-accent text-brand-dark px-4 hover:bg-yellow-400 transition-colors">
+                 <i data-lucide="arrow-right" class="w-5 h-5"></i>
+               </button>
+             </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-slate-800 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p class="text-slate-500 text-xs">
+            © 2024 Global Blade Academy. All Rights Reserved.
+          </p>
+          
+          <div class="flex gap-6">
+            <a href="#" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- INTERACTIVITY SCRIPT -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      document.addEventListener('DOMContentLoaded', () => {
+        
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 20) {
+            navbar.classList.add('bg-brand-dark/95', 'backdrop-blur-sm', 'py-4', 'shadow-xl');
+            navbar.classList.remove('bg-transparent', 'py-6');
+          } else {
+            navbar.classList.remove('bg-brand-dark/95', 'backdrop-blur-sm', 'py-4', 'shadow-xl');
+            navbar.classList.add('bg-transparent', 'py-6');
+          }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileIcon = mobileBtn.querySelector('svg'); // Lucide replaces <i> with <svg>
+
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          // In a real scenario, we might want to toggle the icon between menu and x
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- Syllabus Accordions ---
+        const syllabusToggles = document.querySelectorAll('.syllabus-toggle');
+        
+        syllabusToggles.forEach(toggle => {
+          toggle.addEventListener('click', () => {
+            const targetId = toggle.getAttribute('data-target');
+            const content = document.getElementById(targetId);
+            const icon = toggle.querySelector('.rotate-icon');
+
+            // Toggle Content
+            if (content.style.maxHeight) {
+              content.style.maxHeight = null;
+              content.classList.remove('active');
+              icon.classList.remove('active');
+            } else {
+              content.style.maxHeight = content.scrollHeight + "px";
+              content.classList.add('active');
+              icon.classList.add('active');
+            }
+          });
+        });
+
+        // --- FAQ Accordions ---
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+          toggle.addEventListener('click', () => {
+            const targetId = toggle.getAttribute('data-target');
+            const content = document.getElementById(targetId);
+            const plusIcon = toggle.querySelector('.icon-plus');
+            const minusIcon = toggle.querySelector('.icon-minus');
+
+            // Close others (optional - standard accordion behavior)
+            // faqToggles.forEach(otherToggle => {
+            //   if (otherToggle !== toggle) { ... close logic ... }
+            // })
+
+            if (content.style.maxHeight) {
+              content.style.maxHeight = null;
+              content.classList.remove('active');
+              plusIcon.classList.remove('hidden');
+              minusIcon.classList.add('hidden');
+            } else {
+              content.style.maxHeight = content.scrollHeight + "px";
+              content.classList.add('active');
+              plusIcon.classList.add('hidden');
+              minusIcon.classList.remove('hidden');
+            }
+          });
+        });
+
+      });
+    </script>
+</body>
 </html>
